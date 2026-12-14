@@ -1,6 +1,6 @@
 # Search-R1 with SPLADE++: Dynamic Top-k Retrieval ##
 
-This repository contains the code and experiment scripts for our Information Retrieval group project. We investigate dynamic retrieval strategies for Search-R1 using SPLADE++ as the retrieval model, including Candidate-Aware Retrieval (CAR) and uncertainty-aware CAR.
+This repository contains the code and experiment scripts for our Information Retrieval group project. We investigate dynamic retrieval strategies for Search-R1 using SPLADE++ as the retrieval model, including Cluster-based Adaptive Retrieval (CAR) and uncertainty-aware CAR.
 
 The implementation builds upon the Total Recall QA framework.
 
