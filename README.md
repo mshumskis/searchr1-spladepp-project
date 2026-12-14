@@ -10,7 +10,7 @@ The main components implemented or adapted for this project are:
 
 Search-R1: Integration of the Search-R1 generation framework into the evaluation pipeline. \
 SPLADE++: Sparse retrieval using the naver/splade-cocondenser-ensembledistil model. \
-Candidate-Aware Retrieval (CAR): Dynamic selection of the number of retrieved documents. \
+Cluster-based Adaptive Retrieval (CAR): Dynamic selection of the number of retrieved documents. \
 Uncertainty-aware CAR: An extension of CAR that incorporates an ambiguity-based adjustment controlled by a configurable strength parameter. \
 Evaluation pipeline: Retrieval and generation evaluation using the existing Total Recall QA framework.
 
@@ -20,7 +20,7 @@ The scripts/ directory contains the experiment launch scripts.
 The scripts cover:
 
 Search-R1 with SPLADE++. \
-Search-R1 with Candidate-Aware Retrieval. \
+Search-R1 with Cluster-based Adaptive Retrieval. \
 Uncertainty-aware CAR with different ambiguity-strength settings. \
 A Qwen-based retrieval experiment.
 
