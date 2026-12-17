@@ -466,39 +466,6 @@ class SearchR1_Model(BasicRAG):
 
         return reasoning_path, prediction
         
-    def inference_old(self, question, generation_temp=0.7, qid=None):
-        input_prompt = PROMPT_SEARCHR1.format(question=question)
-        messages = [{"role": "user", "content": input_prompt}]
-        
-        reasoning_path = []
-        for step_idx in range(self.args.max_iter):
-            output_text, output_ = self.generator.generate(
-                messages,
-                self.generator.rar_stopping_criteria,
-                temperature=generation_temp
-            )
-            if output_[-1].item() in self.generator.curr_eos:
-                break
-        
-            tmp_query = self.get_query(output_text)
-            if tmp_query:
-                search_docs, ranked_list = self._search_for_step(tmp_query, qid=qid)
-                search_results = passages2string(search_docs)
-            else:
-                search_docs, ranked_list, search_results = [], None, ''
-            step_entry = {'think': self.get_think(output_text), 'search_query': tmp_query, 'docs': search_docs}
-            if ranked_list is not None:
-                step_entry['ranked_list'] = ranked_list
-            reasoning_path.append(step_entry)
-            search_text = self.curr_step_template.format(output_text=output_text, search_results=search_results)
-            input_prompt += search_text
-            messages = [{"role": "user", "content": input_prompt}]
-
-        one_step_think = self.get_think(output_text)
-        prediction = self.get_answer(output_text)
-        reasoning_path.append({'think': one_step_think, 'prediction': prediction})
-            
-        return reasoning_path, prediction
 
 class StepSearch_Model(BasicRAG):
     def __init__(self, device, args):
