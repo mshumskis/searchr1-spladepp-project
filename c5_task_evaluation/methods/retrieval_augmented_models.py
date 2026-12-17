@@ -274,28 +274,6 @@ class BasicRAG:
 
            docs_for_llm = docs[:topk] # is a list [], docs is too.
            return docs_for_llm, ranked_list 
-
-    def OLD_search_for_step(self, query, qid=None):
-               """
-               For deep_research: retrieve up to max(retrieval_eval_ks), return (docs_for_llm, ranked_list).
-               docs_for_llm = first retrieval_topk (for prompt); ranked_list = [(doc, score), ...] for evaluation.
-               For other methods: return (search_docs, None).
-               """
-               if getattr(self.args, 'generation_method', None) != 'deep_research':
-                   docs = self.retriever.search(query, qid=qid)
-                   return docs, None
-               eval_k = max(self.args.retrieval_eval_ks) if getattr(self.args, 'retrieval_eval_ks', None) else 1000
-               '''
-               This takes retieval_topk value and else it defaults to 3, so we need to change this
-               to return a dynamic amount for top k.
-               '''
-               topk = getattr(self.args, 'retrieval_topk', 3)
-               docs, scores = self.retriever.search(query, num=eval_k, return_score=True, qid=qid)
-               if not docs:
-                   return [], []
-               ranked_list = list(zip(docs, scores)) # is a list []
-               docs_for_llm = docs[:topk] # is a list [], docs is too.
-               return docs_for_llm, ranked_list 
         
     def get_think(self, text):
         pattern = re.compile(r"<think>(.*?)</think>", re.DOTALL)
