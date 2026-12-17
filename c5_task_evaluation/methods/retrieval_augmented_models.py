@@ -434,24 +434,24 @@ class SearchR1_Model(BasicRAG):
     def inference(self, question, generation_temp=0.7, qid=None):
         input_prompt = PROMPT_SEARCHR1.format(question=question)
         messages = [{"role": "user", "content": input_prompt}]
-        prompt = self.tokenizer.apply_chat_template(
-        messages,
-        tokenize=False,
-        add_generation_prompt=True
-    )
+        
+        prompt = self.tokenizer.apply_chat_template(messages,
+                                                    tokenize=False,
+                                                    add_generation_prompt=True)
+        
         token_ids = self.tokenizer(
-        prompt,
-        return_tensors="pt",
-        add_special_tokens=False
-    )
+            prompt,
+            return_tensors="pt",
+            add_special_tokens=False)
+        
         initial_input_ids = token_ids['input_ids']
         attention_mask  = token_ids['attention_mask']
         position_ids = self.manager.tensor_fn.create_position_ids(attention_mask)
         gen_batch = DataProto.from_dict({
-    "input_ids": initial_input_ids,
-    "attention_mask": attention_mask,
-    "position_ids": position_ids
-})
+            "input_ids": initial_input_ids,
+            "attention_mask": attention_mask,
+            "position_ids": position_ids
+        })
         self.manager.reasoning_path = []
         self.manager.prediction = None
         self.adapter.temperature = generation_temp
