@@ -26,4 +26,4 @@ A Qwen-based retrieval experiment.
 
 ## Acknowledgements
 
-This project builds upon the Total Recall QA repository. The original evaluation framework and related components are retained and adapted for this project.
+This project builds upon the [Total Recall QA](https://github.com/mahta-r/total-recall-qa) repository. The original evaluation framework and related components are retained and adapted for this project.
